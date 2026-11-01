@@ -1,0 +1,309 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "postings_table",
+  "position": {
+    "x": 205,
+    "y": 250,
+    "z": 7,
+    "width": 1065,
+    "height": 460,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_employer"
+                    }
+                  },
+                  "Property": "employer_name"
+                }
+              },
+              "queryRef": "dim_employer.employer_name",
+              "nativeQueryRef": "employer_name",
+              "displayName": "Employer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_job"
+                    }
+                  },
+                  "Property": "title"
+                }
+              },
+              "queryRef": "dim_job.title",
+              "nativeQueryRef": "title",
+              "displayName": "Title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_job_evaluation"
+                    }
+                  },
+                  "Property": "label"
+                }
+              },
+              "queryRef": "fact_job_evaluation.label",
+              "nativeQueryRef": "label",
+              "displayName": "Label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_job_evaluation"
+                    }
+                  },
+                  "Property": "label_date"
+                }
+              },
+              "queryRef": "fact_job_evaluation.label_date",
+              "nativeQueryRef": "label_date",
+              "displayName": "Labelled"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_job_evaluation"
+                    }
+                  },
+                  "Property": "current_state"
+                }
+              },
+              "queryRef": "fact_job_evaluation.current_state",
+              "nativeQueryRef": "current_state",
+              "displayName": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_job_evaluation"
+                    }
+                  },
+                  "Property": "closed_date"
+                }
+              },
+              "queryRef": "fact_job_evaluation.closed_date",
+              "nativeQueryRef": "closed_date",
+              "displayName": "Closed"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_job_evaluation"
+                        }
+                      },
+                      "Property": "has_application"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_job_evaluation.has_application)",
+              "nativeQueryRef": "Sum of has_application",
+              "displayName": "Application recorded"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_job_evaluation"
+                    }
+                  },
+                  "Property": "candidate_fit"
+                }
+              },
+              "queryRef": "fact_job_evaluation.candidate_fit",
+              "nativeQueryRef": "candidate_fit",
+              "displayName": "Fit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_job_evaluation"
+                    }
+                  },
+                  "Property": "apply_priority"
+                }
+              },
+              "queryRef": "fact_job_evaluation.apply_priority",
+              "nativeQueryRef": "apply_priority",
+              "displayName": "Priority"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_job"
+                    }
+                  },
+                  "Property": "pay_min"
+                }
+              },
+              "queryRef": "dim_job.pay_min",
+              "nativeQueryRef": "pay_min",
+              "displayName": "Pay min"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_job"
+                    }
+                  },
+                  "Property": "pay_max"
+                }
+              },
+              "queryRef": "dim_job.pay_max",
+              "nativeQueryRef": "pay_max",
+              "displayName": "Pay max"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_job"
+                    }
+                  },
+                  "Property": "pay_period"
+                }
+              },
+              "queryRef": "dim_job.pay_period",
+              "nativeQueryRef": "pay_period",
+              "displayName": "Period"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_job"
+                    }
+                  },
+                  "Property": "pay_currency"
+                }
+              },
+              "queryRef": "dim_job.pay_currency",
+              "nativeQueryRef": "pay_currency",
+              "displayName": "Currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_job"
+                    }
+                  },
+                  "Property": "url"
+                }
+              },
+              "queryRef": "dim_job.url",
+              "nativeQueryRef": "url",
+              "displayName": "Link"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_job_evaluation"
+                    }
+                  },
+                  "Property": "job_key"
+                }
+              },
+              "queryRef": "fact_job_evaluation.job_key",
+              "nativeQueryRef": "job_key",
+              "displayName": "Job ID"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_job_evaluation"
+                  }
+                },
+                "Property": "label_date"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Labelled postings (source data)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

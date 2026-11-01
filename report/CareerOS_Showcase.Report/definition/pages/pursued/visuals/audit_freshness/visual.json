@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "audit_freshness",
+  "position": {
+    "x": 570,
+    "y": 8,
+    "z": 2,
+    "width": 340,
+    "height": 170,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Audit_Export"
+                    }
+                  },
+                  "Property": "Export Created (UTC)"
+                }
+              },
+              "queryRef": "Audit_Export.Export Created (UTC)",
+              "nativeQueryRef": "Export Created (UTC)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Audit_Export"
+                    }
+                  },
+                  "Property": "Export Age (days)"
+                }
+              },
+              "queryRef": "Audit_Export.Export Age (days)",
+              "nativeQueryRef": "Export Age (days)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Audit_Export"
+                    }
+                  },
+                  "Property": "Loaded Into Report (UTC)"
+                }
+              },
+              "queryRef": "Audit_Export.Loaded Into Report (UTC)",
+              "nativeQueryRef": "Loaded Into Report (UTC)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "dataLabels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Freshness (Claude)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

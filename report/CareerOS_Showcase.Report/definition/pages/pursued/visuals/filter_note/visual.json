@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "filter_note",
+  "position": {
+    "x": 10,
+    "y": 408,
+    "z": 6,
+    "width": 185,
+    "height": 302,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Starter filter (Claude): ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "8pt"
+                    }
+                  },
+                  {
+                    "value": "labelled jobs only (Filters pane: Label is not blank). Chris's follow_through column (C1) replaces it.",
+                    "textStyle": {
+                      "fontSize": "8pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Dates: UTC days. Closed: CareerOS stopped finding the posting, or its board was retired. Application recorded: recorded in CareerOS only. Blank Fit or Priority: no current score (rejected since, or closed). Blank pay: none stated.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

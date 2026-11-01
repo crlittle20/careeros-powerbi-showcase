@@ -1,0 +1,8 @@
+# Power BI Desktop's cache and local settings for an opened project (they can hold local paths and a copy of the data)
+.pbi/
+localSettings.json
+*.pbix
+
+# Python
+__pycache__/
+.venv*/

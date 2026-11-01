@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "audit_integrity",
+  "position": {
+    "x": 920,
+    "y": 8,
+    "z": 3,
+    "width": 350,
+    "height": 170,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Audit_Export"
+                    }
+                  },
+                  "Property": "Integrity Status"
+                }
+              },
+              "queryRef": "Audit_Export.Integrity Status",
+              "nativeQueryRef": "Integrity Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Audit_Export"
+                    }
+                  },
+                  "Property": "Tables Matching Manifest"
+                }
+              },
+              "queryRef": "Audit_Export.Tables Matching Manifest",
+              "nativeQueryRef": "Tables Matching Manifest"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Audit_Export"
+                    }
+                  },
+                  "Property": "Unmatched Keys"
+                }
+              },
+              "queryRef": "Audit_Export.Unmatched Keys",
+              "nativeQueryRef": "Unmatched Keys"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Audit_Export"
+                    }
+                  },
+                  "Property": "Exporter Checks"
+                }
+              },
+              "queryRef": "Audit_Export.Exporter Checks",
+              "nativeQueryRef": "Exporter Checks"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "dataLabels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Integrity vs manifest (Claude)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
