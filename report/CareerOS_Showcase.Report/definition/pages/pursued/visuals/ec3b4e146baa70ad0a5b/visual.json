@@ -1,0 +1,296 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "ec3b4e146baa70ad0a5b",
+  "position": {
+    "x": 0,
+    "y": 178,
+    "z": 7000,
+    "height": 72,
+    "width": 1280,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Pursued Postings"
+                }
+              },
+              "queryRef": "_Measures.Pursued Postings",
+              "nativeQueryRef": "Pursued",
+              "displayName": "Pursued"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Applications Recorded (Pursued)"
+                }
+              },
+              "queryRef": "_Measures.Applications Recorded (Pursued)",
+              "nativeQueryRef": "Applied",
+              "displayName": "Applied"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Open No Application Recorded"
+                }
+              },
+              "queryRef": "_Measures.Open No Application Recorded",
+              "nativeQueryRef": "Open",
+              "displayName": "Open"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Closed No Application Recorded"
+                }
+              },
+              "queryRef": "_Measures.Closed No Application Recorded",
+              "nativeQueryRef": "Closed",
+              "displayName": "Closed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Dismissed No Application Recorded"
+                }
+              },
+              "queryRef": "_Measures.Dismissed No Application Recorded",
+              "nativeQueryRef": "Dismissed",
+              "displayName": "Dismissed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Pay Stated Share (Pursued)"
+                }
+              },
+              "queryRef": "_Measures.Pay Stated Share (Pursued)",
+              "nativeQueryRef": "Pay stated",
+              "displayName": "Pay stated"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median Days Label to Close"
+                }
+              },
+              "queryRef": "_Measures.Median Days Label to Close",
+              "nativeQueryRef": "Median days to close",
+              "displayName": "Median days to close"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median Days Waiting (Open)"
+                }
+              },
+              "queryRef": "_Measures.Median Days Waiting (Open)",
+              "nativeQueryRef": "Median days waiting",
+              "displayName": "Median days waiting"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Pursued Postings"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f95ea9ef68152ae11d00",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Pursued Postings"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "04adb882794393677a47",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Applications Recorded (Pursued)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2abf147b23ca74e918aa",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Open No Application Recorded"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "dcf10f51ce7663b6caac",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Closed No Application Recorded"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6ba81250252ec6d82cca",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Dismissed No Application Recorded"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f5fca5c3969028a5b540",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Pay Stated Share (Pursued)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5708eccc18568e4e8c50",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Median Days Label to Close"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f52c4b50c959b80c5cb0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Median Days Waiting (Open)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

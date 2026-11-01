@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "audit_integrity",
   "position": {
     "x": 920,
     "y": 8,
-    "z": 3,
-    "width": 350,
+    "z": 3000,
     "height": 170,
-    "tabOrder": 3
+    "width": 350,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "multiRowCard",
@@ -75,7 +75,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "dataLabels": [
         {
@@ -125,6 +124,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

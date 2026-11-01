@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "audit_identity",
   "position": {
     "x": 310,
     "y": 8,
-    "z": 1,
-    "width": 250,
+    "z": 1000,
     "height": 170,
-    "tabOrder": 1
+    "width": 250,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "multiRowCard",
@@ -47,7 +47,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "dataLabels": [
         {
@@ -97,6 +96,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

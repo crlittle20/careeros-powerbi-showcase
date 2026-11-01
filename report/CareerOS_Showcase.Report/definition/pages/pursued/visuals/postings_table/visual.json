@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "postings_table",
   "position": {
     "x": 205,
     "y": 250,
-    "z": 7,
-    "width": 1065,
+    "z": 6000,
     "height": 460,
-    "tabOrder": 7
+    "width": 1065,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",
@@ -263,11 +263,9 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -297,13 +295,233 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Labelled postings (source data)'"
+                  "Value": "'Pursued postings (source data)'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "84704c1c3b4551eac4b6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_employer"
+              }
+            },
+            "Property": "employer_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e51c84cf55cc485606bb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_job"
+              }
+            },
+            "Property": "title"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "efb4972a5d6b662085d0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_job_evaluation"
+              }
+            },
+            "Property": "label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3e07951c694ed417dd7c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_job_evaluation"
+              }
+            },
+            "Property": "label_date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c7b77234064001da4088",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_job_evaluation"
+              }
+            },
+            "Property": "current_state"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c3ebe63d4e4d0eaee08c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_job_evaluation"
+              }
+            },
+            "Property": "closed_date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "211fed3f5ac2ced3d30e",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_job_evaluation"
+                  }
+                },
+                "Property": "has_application"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "37e82720ad8b4dc055b9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_job_evaluation"
+              }
+            },
+            "Property": "candidate_fit"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "792fa15f9e5b609c4e0e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_job_evaluation"
+              }
+            },
+            "Property": "apply_priority"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fed57a801691c6ac0b72",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_job"
+              }
+            },
+            "Property": "pay_min"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ef0724900c7b26034c96",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_job"
+              }
+            },
+            "Property": "pay_max"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "487d2e17818b57d548c5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_job"
+              }
+            },
+            "Property": "pay_period"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "643a435c03495374660b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_job"
+              }
+            },
+            "Property": "pay_currency"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "575f079daa0d11b10a08",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_job"
+              }
+            },
+            "Property": "url"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "26516b8c9a7e642e68ce",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_job_evaluation"
+              }
+            },
+            "Property": "job_key"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

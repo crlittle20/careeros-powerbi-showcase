@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "label_slicer",
   "position": {
     "x": 10,
     "y": 250,
-    "z": 5,
-    "width": 185,
+    "z": 4000,
     "height": 150,
-    "tabOrder": 5
+    "width": 185,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -23,17 +23,17 @@
                       "Entity": "fact_job_evaluation"
                     }
                   },
-                  "Property": "label"
+                  "Property": "follow_through"
                 }
               },
-              "queryRef": "fact_job_evaluation.label",
-              "nativeQueryRef": "label"
+              "queryRef": "fact_job_evaluation.follow_through",
+              "nativeQueryRef": "follow_through",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -41,7 +41,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Basic'"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -60,6 +60,11 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
       ]
     },
     "visualContainerObjects": {
@@ -76,13 +81,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Label'"
+                  "Value": "'Follow-through'"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

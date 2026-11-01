@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CareerOS_Showcase"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f7db1a22-5832-4a97-91de-7dd9db2b1f5e"
+  }
+}

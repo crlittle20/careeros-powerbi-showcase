@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "filter_note",
   "position": {
     "x": 10,
     "y": 408,
-    "z": 6,
-    "width": 185,
+    "z": 5000,
     "height": 302,
-    "tabOrder": 6
+    "width": 185,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,17 +19,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "Starter filter (Claude): ",
+                    "value": "Page filter:",
                     "textStyle": {
-                      "fontWeight": "bold",
-                      "fontSize": "8pt"
+                      "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "labelled jobs only (Filters pane: Label is not blank). Chris's follow_through column (C1) replaces it.",
-                    "textStyle": {
-                      "fontSize": "8pt"
-                    }
+                    "value": " pursued postings only (follow_through is not blank)."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
                   }
                 ]
               },
@@ -38,8 +41,8 @@
                   {
                     "value": "Dates: UTC days. Closed: CareerOS stopped finding the posting, or its board was retired. Application recorded: recorded in CareerOS only. Blank Fit or Priority: no current score (rejected since, or closed). Blank pay: none stated.",
                     "textStyle": {
-                      "fontSize": "8pt",
-                      "fontStyle": "italic"
+                      "fontStyle": "italic",
+                      "fontSize": "8pt"
                     }
                   }
                 ]
