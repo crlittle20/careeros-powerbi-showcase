@@ -39,7 +39,7 @@ shows a negative export age.
 | Data-check cards: export identity, freshness, and integrity against the export's manifest | Claude (AI) |
 | Step-by-step guidance, checks of each result, the screenshot, this README | Claude (AI) |
 
-Chris first wrote these calculations for a private report on their own CareerOS data, then rebuilt them here on the
+Chris first wrote these calculations for a private report on his own CareerOS data, then rebuilt them here on the
 demo data. The private report stays private.
 
 ## How to open it
