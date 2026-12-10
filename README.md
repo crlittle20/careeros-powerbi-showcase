@@ -73,6 +73,40 @@ python _setup/check_public.py
 
 If it reports ExportFolder, run `python _setup/check_public.py --fix`. That puts the placeholder back. Then commit.
 
+## Also: an app on the same data (Power BI Desktop for Apps, preview)
+
+The same CareerOS demo data also drives a small app built in **Power BI Desktop for Apps**, a Microsoft preview.
+In that tool, GitHub Copilot writes a web app on top of a published Power BI semantic model.
+
+The app asks the same question as the report page: what happened to the postings the job seeker pursued? It has six
+totals cards, a follow-through bar chart (click a bar to filter the table), the pursued postings table, and an
+"About this data" footer that shows which export is loaded and whether its checks passed.
+
+A demo run followed one change made in CareerOS through to the app:
+
+1. At the start, 1 pursued posting is open with no application recorded (Cascade Health Data).
+2. In CareerOS Demo Mode, that posting is dismissed for seniority and a new export is written. All 83 export checks pass.
+3. Power BI Desktop loads the new export and it is republished to the same semantic model.
+4. After a refresh, the app shows Open 0 and Dismissed 1. Clicking the Dismissed bar shows Cascade with the reason "seniority".
+5. The dismissal is undone in CareerOS. The next export is byte-identical to the first, and the app is back where it started.
+
+Each number in the app was checked against the export's CSV files.
+
+| Part | Who |
+|---|---|
+| The semantic model the app reads (this repository's model) | Chris and Claude (AI), as in the table above |
+| The app's code | GitHub Copilot in Power BI Desktop for Apps |
+| The prompts Copilot built the app from | Claude (AI) |
+| GitHub sign-in, and the OK to publish the model | Chris |
+| Checks of every number against the export files, the demo runs and the screen captures | Claude (AI) |
+
+Notes:
+
+- Every number is synthetic (CareerOS Demo Mode).
+- The app ran in the tool's local preview. It is not published as a Fabric app, and its code is not in this repository.
+- The export dates come from Demo Mode's fixed clock (2026-11-05). The "Loaded" time is the real refresh time.
+- Power BI Desktop for Apps is a preview, so what it offers may change.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). The data and the reused code come from [CareerOS](https://github.com/crlittle20/careeros), also MIT.
