@@ -58,7 +58,7 @@ The identity card should read "demo data, analytics-1". The integrity card shoul
 
 - `data/`: the CareerOS demo export (13 CSV files and `manifest.json`), copied unchanged.
 - `report/`: the Power BI project (`.pbip`, with its semantic model and report folders).
-- `screenshots/`: the page as built.
+- `screenshots/`: the page as built, and the app's Discovery to application tab.
 - `_setup/build_showcase_report.py`: the script that built the starting point of `report/`. It runs once and will not
   write over `report/`.
 - `_setup/check_public.py`: a check to run before every commit.
@@ -77,14 +77,14 @@ If it reports ExportFolder, run `python _setup/check_public.py --fix`. That puts
 
 Demo video (56 s): [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:ugcPost:7536864849642012674/).
 
-The same CareerOS demo data also drives a small app built in **Power BI Desktop for Apps**, a Microsoft preview.
+CareerOS demo data also drives a small app built in **Power BI Desktop for Apps**, a Microsoft preview.
 In that tool, GitHub Copilot writes a web app on top of a published Power BI semantic model. This app reads the same
 Power Query grouping and DAX measures as the report page, so a total on a card leads back to the decision behind it.
 
-The app asks the same question as the report page: what happened to the postings the job seeker pursued? It has six
-totals cards, a follow-through bar chart, the pursued postings table, and an "About this data" footer that shows which
-export is loaded and whether its checks passed. Selecting a bar filters the table: in the demo below, the Dismissed bar
-shows which posting left the open list, why it was dismissed, and which export supplied the record.
+The app asks the same question as the report page: what happened to the postings the job seeker pursued? Its first tab
+has six totals cards, a follow-through bar chart, the pursued postings table, and an "About this data" footer that shows
+which export is loaded and whether its checks passed. Selecting a bar filters the table: in the demo below, the
+Dismissed bar shows which posting left the open list, why it was dismissed, and which export supplied the record.
 
 A demo followed one change made in CareerOS through to the app. Its screen captures come from several refreshes of the
 same three synthetic exports:
@@ -98,6 +98,18 @@ same three synthetic exports:
 The app's six cards, chart counts and posting values were checked against the export's CSV files. The check totals come
 from the export's manifest, and "Loaded" is the actual refresh time.
 
+A second tab, **Discovery to application**, shows how many postings in the app's export reached each step: 46
+discovered, 42 evaluated, 21 qualified, 5 pursued and 4 with an application recorded. Each bar also shows its share of
+the step before. "Pursued" is the same group as on the first tab, postings labelled Apply or Stretch, and is not
+CareerOS's own recommendation. A line under the chart shows both: CareerOS recommended 5 of the 21 qualified postings,
+and 4 of those were pursued, plus 1 that was not recommended (Cascade, the Stretch posting from the demo above). The
+last two steps use the same DAX measures as the report. The first three, and the recommendation counts, come from a
+query Copilot wrote that counts the export's evaluated, qualified and recommended flags. All of these counts were
+checked against the export's CSV files. They are the same in all three of the demo's exports, because a dismissal
+doesn't change them.
+
+![The app's Discovery to application tab on CareerOS demo data](screenshots/app_discovery_to_application.png)
+
 | Part | Who |
 |---|---|
 | The semantic model the app reads (this repository's model) | Chris and Claude (AI), as in the table above |
@@ -109,6 +121,9 @@ from the export's manifest, and "Loaded" is the actual refresh time.
 Notes:
 
 - All job-search records and results are synthetic (CareerOS Demo Mode).
+- The app's exports come from a newer Demo Mode run (export schema revision 3) than this repository's `data/` folder
+  (revision 2). The pursued, applied and recommended counts are the same in both. The first three steps of the second
+  tab differ: this repository's data has 45 discovered, 40 evaluated and 18 qualified.
 - The app ran in the tool's local preview. It is not published as a Fabric app, and its code is not in this repository.
 - The export dates come from Demo Mode's fixed clock (2026-11-05). The "Loaded" time is the real refresh time.
 - Power BI Desktop for Apps is a preview, so what it offers may change.
