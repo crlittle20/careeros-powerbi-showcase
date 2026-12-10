@@ -82,15 +82,17 @@ The app asks the same question as the report page: what happened to the postings
 totals cards, a follow-through bar chart (click a bar to filter the table), the pursued postings table, and an
 "About this data" footer that shows which export is loaded and whether its checks passed.
 
-A demo run followed one change made in CareerOS through to the app:
+A demo followed one change made in CareerOS through to the app. Its screen captures come from several refreshes of the
+same three synthetic exports:
 
 1. At the start, 1 pursued posting is open with no application recorded (Cascade Health Data).
 2. In CareerOS Demo Mode, that posting is dismissed for seniority and a new export is written. All 83 export checks pass.
-3. Power BI Desktop loads the new export and it is republished to the same semantic model.
+3. Power BI Desktop loads the new export and republishes it, replacing the same semantic model.
 4. After a refresh, the app shows Open 0 and Dismissed 1. Clicking the Dismissed bar shows Cascade with the reason "seniority".
-5. The dismissal is undone in CareerOS. The next export is byte-identical to the first, and the app is back where it started.
+5. The dismissal is undone in CareerOS. The next export matches the one before the dismissal byte for byte (all 14 files, including the manifest), and the app's cards and chart return to their starting values.
 
-Each number in the app was checked against the export's CSV files.
+The app's six cards, chart counts and posting values were checked against the export's CSV files. The check totals come
+from the export's manifest, and "Loaded" is the actual refresh time.
 
 | Part | Who |
 |---|---|
@@ -98,11 +100,11 @@ Each number in the app was checked against the export's CSV files.
 | The app's code | GitHub Copilot in Power BI Desktop for Apps |
 | The prompts Copilot built the app from | Claude (AI) |
 | GitHub sign-in, and the OK to publish the model | Chris |
-| Checks of every number against the export files, the demo runs and the screen captures | Claude (AI) |
+| Checks of the app's values against the export files, the demo runs and the screen captures | Claude (AI) |
 
 Notes:
 
-- Every number is synthetic (CareerOS Demo Mode).
+- All job-search records and results are synthetic (CareerOS Demo Mode).
 - The app ran in the tool's local preview. It is not published as a Fabric app, and its code is not in this repository.
 - The export dates come from Demo Mode's fixed clock (2026-11-05). The "Loaded" time is the real refresh time.
 - Power BI Desktop for Apps is a preview, so what it offers may change.
