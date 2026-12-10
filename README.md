@@ -75,6 +75,8 @@ If it reports ExportFolder, run `python _setup/check_public.py --fix`. That puts
 
 ## Also: an app on the same data (Power BI Desktop for Apps, preview)
 
+Demo video (56 s): [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:ugcPost:7536864849642012674/).
+
 The same CareerOS demo data also drives a small app built in **Power BI Desktop for Apps**, a Microsoft preview.
 In that tool, GitHub Copilot writes a web app on top of a published Power BI semantic model. This app reads the same
 Power Query grouping and DAX measures as the report page, so a total on a card leads back to the decision behind it.
