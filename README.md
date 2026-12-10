@@ -76,20 +76,22 @@ If it reports ExportFolder, run `python _setup/check_public.py --fix`. That puts
 ## Also: an app on the same data (Power BI Desktop for Apps, preview)
 
 The same CareerOS demo data also drives a small app built in **Power BI Desktop for Apps**, a Microsoft preview.
-In that tool, GitHub Copilot writes a web app on top of a published Power BI semantic model.
+In that tool, GitHub Copilot writes a web app on top of a published Power BI semantic model. This app reads the same
+Power Query grouping and DAX measures as the report page, so a total on a card leads back to the decision behind it.
 
 The app asks the same question as the report page: what happened to the postings the job seeker pursued? It has six
-totals cards, a follow-through bar chart (click a bar to filter the table), the pursued postings table, and an
-"About this data" footer that shows which export is loaded and whether its checks passed.
+totals cards, a follow-through bar chart, the pursued postings table, and an "About this data" footer that shows which
+export is loaded and whether its checks passed. Selecting a bar filters the table: in the demo below, the Dismissed bar
+shows which posting left the open list, why it was dismissed, and which export supplied the record.
 
 A demo followed one change made in CareerOS through to the app. Its screen captures come from several refreshes of the
 same three synthetic exports:
 
-1. At the start, 1 pursued posting is open with no application recorded (Cascade Health Data).
+1. At the start, 5 postings are pursued and 4 have an application recorded. The fifth (Cascade Health Data) is still open.
 2. In CareerOS Demo Mode, that posting is dismissed for seniority and a new export is written. All 83 export checks pass.
-3. Power BI Desktop loads the new export and republishes it, replacing the same semantic model.
+3. In Power BI Desktop, the demo switches the export folder, refreshes the report and republishes the existing `CareerOS_Showcase` semantic model. The app reads that model on its next preview refresh.
 4. After a refresh, the app shows Open 0 and Dismissed 1. Clicking the Dismissed bar shows Cascade with the reason "seniority".
-5. The dismissal is undone in CareerOS. The next export matches the one before the dismissal byte for byte (all 14 files, including the manifest), and the app's cards and chart return to their starting values.
+5. The dismissal is undone in CareerOS and exported again. All 14 export files match the starting export byte for byte, including the manifest. After a republish and refresh, the app again shows 4 applied, 1 open and 0 dismissed.
 
 The app's six cards, chart counts and posting values were checked against the export's CSV files. The check totals come
 from the export's manifest, and "Loaded" is the actual refresh time.
