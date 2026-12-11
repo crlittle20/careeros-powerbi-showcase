@@ -1,0 +1,85 @@
+DEFINE
+    VAR _Discovered = COUNTROWS('fact_job_evaluation')
+    VAR _Evaluated = CALCULATE(
+        COUNTROWS('fact_job_evaluation'),
+        'fact_job_evaluation'[is_evaluated] = 1
+    )
+    VAR _Qualified = CALCULATE(
+        COUNTROWS('fact_job_evaluation'),
+        'fact_job_evaluation'[is_qualified] = 1
+    )
+    VAR _Pursued = COALESCE([Pursued Postings], 0)
+    VAR _Applied = COALESCE([Applications Recorded (Pursued)], 0)
+    VAR _Recommended = CALCULATE(
+        COUNTROWS('fact_job_evaluation'),
+        'fact_job_evaluation'[is_recommended] = 1
+    )
+    VAR _PursuedRecommended = COALESCE(
+        CALCULATE(
+            [Pursued Postings],
+            'fact_job_evaluation'[is_recommended] = 1
+        ),
+        0
+    )
+    VAR _PursuedNotRecommended = COALESCE(
+        CALCULATE(
+            [Pursued Postings],
+            'fact_job_evaluation'[is_recommended] = 0
+        ),
+        0
+    )
+
+EVALUATE
+UNION(
+    ROW(
+        "Step", "Discovered",
+        "Count", _Discovered,
+        "PreviousStep", "",
+        "PreviousCount", 0,
+        "Recommended", _Recommended,
+        "Qualified", _Qualified,
+        "PursuedRecommended", _PursuedRecommended,
+        "PursuedNotRecommended", _PursuedNotRecommended
+    ),
+    ROW(
+        "Step", "Evaluated",
+        "Count", _Evaluated,
+        "PreviousStep", "Discovered",
+        "PreviousCount", _Discovered,
+        "Recommended", BLANK(),
+        "Qualified", BLANK(),
+        "PursuedRecommended", BLANK(),
+        "PursuedNotRecommended", BLANK()
+    ),
+    ROW(
+        "Step", "Qualified",
+        "Count", _Qualified,
+        "PreviousStep", "Evaluated",
+        "PreviousCount", _Evaluated,
+        "Recommended", BLANK(),
+        "Qualified", BLANK(),
+        "PursuedRecommended", BLANK(),
+        "PursuedNotRecommended", BLANK()
+    ),
+    ROW(
+        "Step", "Pursued",
+        "Count", _Pursued,
+        "PreviousStep", "Qualified",
+        "PreviousCount", _Qualified,
+        "Recommended", BLANK(),
+        "Qualified", BLANK(),
+        "PursuedRecommended", BLANK(),
+        "PursuedNotRecommended", BLANK()
+    ),
+    ROW(
+        "Step", "Applied",
+        "Count", _Applied,
+        "PreviousStep", "Pursued",
+        "PreviousCount", _Pursued,
+        "Recommended", BLANK(),
+        "Qualified", BLANK(),
+        "PursuedRecommended", BLANK(),
+        "PursuedNotRecommended", BLANK()
+    )
+)
+ORDER BY [Step]

@@ -1,0 +1,15 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'fact_job_evaluation'[follow_through],
+    TREATAS(
+        {
+            "Applied (recorded)",
+            "Open, no application recorded",
+            "Closed, no application recorded",
+            "Dismissed, no application recorded"
+        },
+        'fact_job_evaluation'[follow_through]
+    ),
+    "Pursued Postings", [Pursued Postings]
+)
+ORDER BY 'fact_job_evaluation'[follow_through]

@@ -1,0 +1,8 @@
+EVALUATE
+ROW(
+    "Export Name", [Export Name],
+    "Export Created (UTC)", [Export Created (UTC)],
+    "Loaded Into Report (UTC)", [Loaded Into Report (UTC)],
+    "Exporter Checks", [Exporter Checks],
+    "Integrity Status", [Integrity Status]
+)

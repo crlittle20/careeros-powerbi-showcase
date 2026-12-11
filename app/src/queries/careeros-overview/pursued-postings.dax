@@ -1,0 +1,22 @@
+EVALUATE
+CALCULATETABLE(
+    SELECTCOLUMNS(
+        FILTER(
+            'fact_job_evaluation',
+            NOT ISBLANK('fact_job_evaluation'[follow_through])
+        ),
+        "Employer", RELATED('dim_employer'[employer_name]),
+        "Title", RELATED('dim_job'[title]),
+        "Label", 'fact_job_evaluation'[label],
+        "Labelled", 'fact_job_evaluation'[label_date],
+        "Follow-through", 'fact_job_evaluation'[follow_through],
+        "Dismissal reason", 'fact_job_evaluation'[dismissal_reason],
+        "Fit", 'fact_job_evaluation'[candidate_fit],
+        "Priority", 'fact_job_evaluation'[apply_priority],
+        "Pay min", RELATED('dim_job'[pay_min]),
+        "Pay max", RELATED('dim_job'[pay_max]),
+        "Period", RELATED('dim_job'[pay_period])
+    )
+    /*__FILTER_ARGUMENTS__*/
+)
+ORDER BY [Labelled] DESC, [Employer] ASC

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Pursued postings by follow-through status.",
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cursor": "pointer",
+        "cornerRadiusEnd": 4
+      },
+      "encoding": {
+        "color": {
+          "field": "FollowThrough",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Applied (recorded)",
+              "Open, no application recorded",
+              "Closed, no application recorded",
+              "Dismissed, no application recorded"
+            ],
+            "range": [
+              "#338ced",
+              "#e76624",
+              "#00a888",
+              "#d28e05"
+            ]
+          },
+          "legend": null
+        },
+        "x": {
+          "field": "PursuedPostings",
+          "type": "quantitative",
+          "title": "Pursued postings",
+          "axis": {
+            "format": "d",
+            "tickMinStep": 1
+          }
+        },
+        "y": {
+          "field": "FollowThrough",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "labelLimit": 500
+          },
+          "sort": [
+            "Applied (recorded)",
+            "Open, no application recorded",
+            "Closed, no application recorded",
+            "Dismissed, no application recorded"
+          ]
+        },
+        "tooltip": [
+          {
+            "field": "FollowThrough",
+            "type": "nominal",
+            "title": "Follow-through"
+          },
+          {
+            "field": "PursuedPostings",
+            "type": "quantitative",
+            "title": "Pursued",
+            "format": "d"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4
+      },
+      "encoding": {
+        "x": {
+          "field": "PursuedPostings",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "FollowThrough",
+          "type": "ordinal",
+          "axis": {
+            "labelLimit": 500
+          },
+          "sort": [
+            "Applied (recorded)",
+            "Open, no application recorded",
+            "Closed, no application recorded",
+            "Dismissed, no application recorded"
+          ]
+        },
+        "text": {
+          "field": "PursuedPostings",
+          "type": "quantitative",
+          "format": "d"
+        }
+      }
+    }
+  ]
+}

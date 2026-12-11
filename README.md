@@ -59,6 +59,7 @@ The identity card should read "demo data, analytics-1". The integrity card shoul
 - `data/`: the CareerOS demo export (13 CSV files and `manifest.json`), copied unchanged.
 - `report/`: the Power BI project (`.pbip`, with its semantic model and report folders).
 - `screenshots/`: the page as built, and the app's Discovery to application tab.
+- `app/`: the code Copilot wrote for the app described below, with its own README.
 - `_setup/build_showcase_report.py`: the script that built the starting point of `report/`. It runs once and will not
   write over `report/`.
 - `_setup/check_public.py`: a check to run before every commit.
@@ -81,6 +82,7 @@ A comment on the same post covers the Discovery to application tab below.
 CareerOS demo data also drives a small app built in **Power BI Desktop for Apps**, a Microsoft preview.
 In that tool, GitHub Copilot writes a web app on top of a published Power BI semantic model. This app reads the same
 Power Query grouping and DAX measures as the report page, so a total on a card leads back to the decision behind it.
+The code Copilot wrote is in [`app/`](app/).
 
 The app asks the same question as the report page: what happened to the postings the job seeker pursued? Its first tab
 has six totals cards, a follow-through bar chart, the pursued postings table, and an "About this data" footer that shows
@@ -125,7 +127,8 @@ Notes:
 - The app's exports come from a newer Demo Mode run (export schema revision 3) than this repository's `data/` folder
   (revision 2). The pursued, applied and recommended counts are the same in both. The first three steps of the second
   tab differ: this repository's data has 45 discovered, 40 evaluated and 18 qualified.
-- The app ran in the tool's local preview. It is not published as a Fabric app, and its code is not in this repository.
+- The app ran in the tool's local preview and is not published as a Fabric app. The files Copilot wrote are in `app/`.
+  The tool's standard project template is not, so they don't build on their own.
 - The export dates come from Demo Mode's fixed clock (2026-11-05). The "Loaded" time is the real refresh time.
 - Power BI Desktop for Apps is a preview, so what it offers may change.
 

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "CareerOS postings by discovery-to-application step.",
+  "padding": {
+    "bottom": 16,
+    "right": 120
+  },
+  "transform": [
+    {
+      "calculate": "datum.Step === 'Discovered' ? format(datum.Count, 'd') : format(datum.Count, 'd') + ' · ' + format(datum.PreviousCount === 0 ? 0 : datum.Count / datum.PreviousCount, '.0%') + ' of ' + datum.PreviousStep",
+      "as": "BarLabel"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 4
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.Step === 'Applied'",
+            "value": "#338ced"
+          },
+          "value": "#8a8a8a",
+          "legend": null
+        },
+        "x": {
+          "field": "Count",
+          "type": "quantitative",
+          "title": "Postings",
+          "axis": {
+            "format": "d",
+            "tickMinStep": 1
+          }
+        },
+        "y": {
+          "field": "Step",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "labelLimit": 500,
+            "labelFontSize": 14
+          },
+          "sort": [
+            "Discovered",
+            "Evaluated",
+            "Qualified",
+            "Pursued",
+            "Applied"
+          ]
+        },
+        "tooltip": [
+          {
+            "field": "Step",
+            "type": "nominal",
+            "title": "Step"
+          },
+          {
+            "field": "Count",
+            "type": "quantitative",
+            "title": "Postings",
+            "format": "d"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "fontSize": 14
+      },
+      "encoding": {
+        "x": {
+          "field": "Count",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Step",
+          "type": "ordinal",
+          "sort": [
+            "Discovered",
+            "Evaluated",
+            "Qualified",
+            "Pursued",
+            "Applied"
+          ]
+        },
+        "text": {
+          "field": "BarLabel",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}

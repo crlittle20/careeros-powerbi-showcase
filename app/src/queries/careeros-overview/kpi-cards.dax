@@ -1,0 +1,9 @@
+EVALUATE
+ROW(
+    "Pursued Postings", [Pursued Postings],
+    "Applications Recorded (Pursued)", [Applications Recorded (Pursued)],
+    "Open No Application Recorded", [Open No Application Recorded],
+    "Closed No Application Recorded", [Closed No Application Recorded],
+    "Dismissed No Application Recorded", [Dismissed No Application Recorded],
+    "Pay Stated Share (Pursued)", [Pay Stated Share (Pursued)]
+)
